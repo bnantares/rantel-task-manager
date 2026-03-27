@@ -1,0 +1,61 @@
+<div class="tasks-container" data-testid="tasks-page">
+    <!-- Header -->
+    <header class="header" data-testid="header">
+        <div class="header-content">
+            <div class="header-title">
+                <h1>ZenTask</h1>
+                <span class="subtitle">Управление задачами</span>
+            </div>
+            <button mat-flat-button color="primary" (click)="openCreateDialog()" data-testid="create-task-btn"
+                class="create-btn">
+                <mat-icon>add</mat-icon>
+                Новая задача
+            </button>
+        </div>
+    </header>
+
+    <!-- Loading indicator -->
+    @if (taskState.loading()) {
+    <mat-progress-bar mode="indeterminate" data-testid="loading-bar"></mat-progress-bar>
+    }
+
+    <!-- Error message -->
+    @if (taskState.error()) {
+    <div class="error-banner" data-testid="error-banner">
+        <mat-icon>error</mat-icon>
+        <span>{{ taskState.error() }}</span>
+        <button mat-button (click)="taskState.clearError()">Закрыть</button>
+    </div>
+    }
+
+    <!-- Main content -->
+    <main class="main-content">
+        <!-- Stats -->
+        <div class="stats-bar" data-testid="stats-bar">
+            <div class="stat-item">
+                <span class="stat-value">{{ taskState.taskCounts().total }}</span>
+                <span class="stat-label">Всего</span>
+            </div>
+            <div class="stat-item todo">
+                <span class="stat-value">{{ taskState.taskCounts().todo }}</span>
+                <span class="stat-label">К выполнению</span>
+            </div>
+            <div class="stat-item in-progress">
+                <span class="stat-value">{{ taskState.taskCounts().in_progress }}</span>
+                <span class="stat-label">В процессе</span>
+            </div>
+            <div class="stat-item done">
+                <span class="stat-value">{{ taskState.taskCounts().done }}</span>
+                <span class="stat-label">Выполнено</span>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <app-task-filters data-testid="task-filters"></app-task-filters>
+
+        <!-- Task list -->
+        <app-task-list [tasks]="taskState.filteredTasks()" (edit)="openEditDialog($event)"
+            (delete)="onDeleteTask($event)" (statusChange)="onStatusChange($event)" data-testid="task-list">
+        </app-task-list>
+    </main>
+</div>

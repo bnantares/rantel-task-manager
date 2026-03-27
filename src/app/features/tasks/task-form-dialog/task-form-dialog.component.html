@@ -1,0 +1,77 @@
+<div class="dialog-container" data-testid="task-form-dialog">
+    <h2 mat-dialog-title>
+        {{ data.mode === 'create' ? 'Новая задача' : 'Редактирование задачи' }}
+    </h2>
+
+    <mat-dialog-content>
+        <form [formGroup]="form" class="task-form">
+            <!-- Title -->
+            <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Название задачи</mat-label>
+                <input matInput formControlName="title" placeholder="Введите название задачи"
+                    data-testid="task-title-input">
+                @if (form.get('title')?.hasError('required')) {
+                <mat-error>Название обязательно</mat-error>
+                }
+                @if (form.get('title')?.hasError('minlength')) {
+                <mat-error>Минимум 3 символа</mat-error>
+                }
+                @if (form.get('title')?.hasError('maxlength')) {
+                <mat-error>Максимум 200 символов</mat-error>
+                }
+                @if (form.get('title')?.hasError('notOnlyWhitespace')) {
+                <mat-error>Название не может состоять только из пробелов</mat-error>
+                }
+            </mat-form-field>
+
+            <!-- Status -->
+            <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Статус</mat-label>
+                <mat-select formControlName="status" data-testid="task-status-select">
+                    @for (status of statuses; track status) {
+                    <mat-option [value]="status">{{ getStatusLabel(status) }}</mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+
+            <!-- Priority -->
+            <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Приоритет</mat-label>
+                <mat-select formControlName="priority" data-testid="task-priority-select">
+                    @for (priority of priorities; track priority) {
+                    <mat-option [value]="priority">{{ getPriorityLabel(priority) }}</mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+
+            <!-- Deadline -->
+            <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Срок выполнения</mat-label>
+                <input matInput [matDatepicker]="picker" formControlName="deadline" data-testid="task-deadline-input">
+                <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                <mat-datepicker #picker></mat-datepicker>
+                @if (form.get('deadline')?.value) {
+                <button matSuffix mat-icon-button type="button" (click)="clearDeadline()"
+                    data-testid="clear-deadline-btn">
+                    <mat-icon>close</mat-icon>
+                </button>
+                }
+                @if (form.get('deadline')?.hasError('futureOrTodayDate')) {
+                <mat-error>Дата не может быть раньше сегодняшней</mat-error>
+                }
+                @if (form.get('deadline')?.hasError('required')) {
+                <mat-error>Дата выполнения обязательна</mat-error>
+                }
+            </mat-form-field>
+        </form>
+    </mat-dialog-content>
+
+    <mat-dialog-actions align="end">
+        <button mat-button mat-dialog-close data-testid="cancel-btn">
+            Отмена
+        </button>
+        <button mat-flat-button color="primary" [disabled]="form.invalid" (click)="onSubmit()" data-testid="submit-btn">
+            {{ data.mode === 'create' ? 'Создать' : 'Сохранить' }}
+        </button>
+    </mat-dialog-actions>
+</div>

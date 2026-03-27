@@ -1,0 +1,37 @@
+.dialog-container {
+    min-width: 400px;
+}
+
+h2[mat-dialog-title] {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #1c1c1c;
+    margin-bottom: 0.5rem;
+}
+
+.task-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.task-form mat-form-field:first-child {
+  margin-top: 1rem;
+}
+
+.full-width {
+    width: 100%;
+}
+
+mat-dialog-actions {
+    padding: 1rem 1.5rem;
+    margin-bottom: 0;
+}
+
+@media (max-width: 480px) {
+    .dialog-container {
+        min-width: auto;
+        width: 100%;
+    }
+}

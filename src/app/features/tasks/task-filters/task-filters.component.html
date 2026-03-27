@@ -1,0 +1,98 @@
+<div class="filters-container" data-testid="filters-container">
+    <!-- Search -->
+    <div class="search-wrapper">
+        <mat-form-field appearance="outline" class="search-field">
+            <mat-label>Поиск задач</mat-label>
+            <input matInput [value]="taskState.filters().search" (input)="onSearchInput($event)"
+                placeholder="Введите текст для поиска..." data-testid="search-input">
+            <mat-icon matPrefix>search</mat-icon>
+            @if (taskState.filters().search) {
+            <button matSuffix mat-icon-button (click)="clearSearch()" data-testid="clear-search-btn">
+                <mat-icon>close</mat-icon>
+            </button>
+            }
+        </mat-form-field>
+    </div>
+
+    <!-- Filter pills -->
+    <div class="filter-row">
+        <div class="filter-group">
+            <span class="filter-label">Статус:</span>
+            <div class="filter-pills" data-testid="status-filters">
+                <button class="filter-pill" [class.active]="!taskState.filters().status" (click)="setStatusFilter(null)"
+                    data-testid="filter-status-all">
+                    Все
+                </button>
+                @for (status of statuses; track status) {
+                <button class="filter-pill" [class.active]="taskState.filters().status === status"
+                    (click)="setStatusFilter(status)" [attr.data-testid]="'filter-status-' + status">
+                    {{ getStatusLabel(status) }}
+                </button>
+                }
+            </div>
+        </div>
+
+        <div class="filter-group">
+            <span class="filter-label">Приоритет:</span>
+            <div class="filter-pills" data-testid="priority-filters">
+                <button class="filter-pill" [class.active]="!taskState.filters().priority"
+                    (click)="setPriorityFilter(null)" data-testid="filter-priority-all">
+                    Все
+                </button>
+                @for (priority of priorities; track priority) {
+                <button class="filter-pill" [class.active]="taskState.filters().priority === priority"
+                    (click)="setPriorityFilter(priority)" [attr.data-testid]="'filter-priority-' + priority">
+                    {{ getPriorityLabel(priority) }}
+                </button>
+                }
+            </div>
+        </div>
+
+        <div class="filter-group">
+            <span class="filter-label">Срок:</span>
+            <div class="filter-pills" data-testid="deadline-filters">
+                <button class="filter-pill" [class.active]="!taskState.filters().deadline"
+                    (click)="setDeadlineFilter(null)" data-testid="filter-deadline-all">
+                    Все
+                </button>
+                <button class="filter-pill" [class.active]="taskState.filters().deadline === 'overdue'"
+                    (click)="setDeadlineFilter('overdue')" data-testid="filter-deadline-overdue">
+                    Просроченные
+                </button>
+                <button class="filter-pill" [class.active]="taskState.filters().deadline === 'today'"
+                    (click)="setDeadlineFilter('today')" data-testid="filter-deadline-today">
+                    Сегодня
+                </button>
+                <button class="filter-pill" [class.active]="taskState.filters().deadline === 'week'"
+                    (click)="setDeadlineFilter('week')" data-testid="filter-deadline-week">
+                    На неделю
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sort -->
+    <div class="sort-row">
+        <span class="filter-label">Сортировка:</span>
+        <mat-form-field appearance="outline" class="sort-field">
+            <mat-select [value]="taskState.sort().field" (selectionChange)="setSortField($event.value)"
+                data-testid="sort-field-select">
+                <mat-option value="created_at">По дате создания</mat-option>
+                <mat-option value="deadline">По сроку</mat-option>
+                <mat-option value="priority">По приоритету</mat-option>
+            </mat-select>
+        </mat-form-field>
+        <button mat-icon-button (click)="toggleSortOrder()"
+            [matTooltip]="taskState.sort().order === 'asc' ? 'По возрастанию' : 'По убыванию'"
+            data-testid="sort-order-btn">
+            <mat-icon>{{ taskState.sort().order === 'asc' ? 'arrow_upward' : 'arrow_downward' }}</mat-icon>
+        </button>
+
+        @if (hasActiveFilters()) {
+        <button mat-button color="warn" (click)="resetFilters()" class="reset-btn" data-testid="reset-filters-btn">
+            <mat-icon>filter_alt_off</mat-icon>
+            Сбросить фильтры
+        </button>
+        }
+    </div>
+</div>

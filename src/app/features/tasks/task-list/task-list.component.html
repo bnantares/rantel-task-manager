@@ -1,0 +1,79 @@
+<div class="task-list" data-testid="task-list-container">
+    @if (tasks.length === 0) {
+    <div class="empty-state" data-testid="empty-state">
+        <img src="https://images.unsplash.com/photo-1761481755390-83999d790b95?w=300&q=80" alt="Нет задач"
+            class="empty-image" />
+        <h3>Нет задач</h3>
+        <p>Создайте первую задачу, чтобы начать работу</p>
+    </div>
+    } @else {
+    <div class="task-grid">
+        @for (task of tasks; track task.id) {
+        <div class="task-card" [attr.data-testid]="'task-card-' + task.id" [class.overdue]="isOverdue(task)">
+            <div class="task-header">
+                <div class="task-badges">
+                    <span class="status-badge" [class]="'status-' + task.status"
+                        [attr.data-testid]="'status-badge-' + task.id">
+                        {{ getStatusLabel(task.status) }}
+                    </span>
+                    <span class="priority-badge" [class]="'priority-' + task.priority"
+                        [attr.data-testid]="'priority-badge-' + task.id">
+                        {{ getPriorityLabel(task.priority) }}
+                    </span>
+                </div>
+                <button mat-icon-button [matMenuTriggerFor]="taskMenu" [attr.data-testid]="'task-menu-btn-' + task.id">
+                    <mat-icon>more_vert</mat-icon>
+                </button>
+                <mat-menu #taskMenu="matMenu">
+                    <button mat-menu-item (click)="edit.emit(task)" data-testid="edit-menu-item">
+                        <mat-icon>edit</mat-icon>
+                        <span>Редактировать</span>
+                    </button>
+                    <button mat-menu-item (click)="delete.emit(task)" data-testid="delete-menu-item">
+                        <mat-icon color="warn">delete</mat-icon>
+                        <span>Удалить</span>
+                    </button>
+                </mat-menu>
+            </div>
+
+            <h3 class="task-title" [attr.data-testid]="'task-title-' + task.id">
+                {{ task.title }}
+            </h3>
+
+            @if (task.deadline) {
+            <div class="task-deadline" [class.overdue]="isOverdue(task)">
+                <mat-icon>event</mat-icon>
+                <span>{{ formatDeadline(task.deadline) }}</span>
+            </div>
+            }
+
+            <div class="task-actions">
+                <span class="task-date">
+                    Создано: {{ formatDate(task.created_at) }}
+                </span>
+                <div class="status-buttons">
+                    @if (task.status !== 'todo') {
+                    <button mat-icon-button matTooltip="К выполнению" (click)="changeStatus(task, 'todo')"
+                        [attr.data-testid]="'status-todo-btn-' + task.id">
+                        <mat-icon>radio_button_unchecked</mat-icon>
+                    </button>
+                    }
+                    @if (task.status !== 'in_progress') {
+                    <button mat-icon-button matTooltip="В процессе" (click)="changeStatus(task, 'in_progress')"
+                        [attr.data-testid]="'status-progress-btn-' + task.id">
+                        <mat-icon>pending</mat-icon>
+                    </button>
+                    }
+                    @if (task.status !== 'done') {
+                    <button mat-icon-button matTooltip="Выполнено" (click)="changeStatus(task, 'done')"
+                        [attr.data-testid]="'status-done-btn-' + task.id">
+                        <mat-icon>check_circle</mat-icon>
+                    </button>
+                    }
+                </div>
+            </div>
+        </div>
+        }
+    </div>
+    }
+</div>
