@@ -42,3 +42,7 @@ API: http://localhost:3000
 - Angular Material
 - json-server (mock backend)
 - Jasmine/Karma (для тестов)
+
+## Архитектура
+
+Для деталей о структуре проекта, state management и межвкладочной синхронизации смотрите файл [ARCHITECTURE.md](https://github.com/bnantares/rantel-task-manager/blob/master/ARCHITECTURE.md)
